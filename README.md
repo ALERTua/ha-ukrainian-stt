@@ -5,7 +5,7 @@
 
 # ha-ukrainian-stt
 
-A speech-to-text server for Home Assistant that understands Ukrainian, Russian and English, also mixed in one recording. It runs the [w2v-bert-v6](https://huggingface.co/speech-uk/w2v-bert-v6) model of [Yehor Smoliakov](https://huggingface.co/Yehor) (speech-uk) in one container.
+A speech-to-text server for Home Assistant that understands Ukrainian. It runs the [w2v-bert-v6](https://huggingface.co/speech-uk/w2v-bert-v6) model of [Yehor Smoliakov](https://huggingface.co/Yehor) (speech-uk) in one container.
 
 The server gives two interfaces:
 
