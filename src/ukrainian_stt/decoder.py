@@ -31,10 +31,11 @@ LANGUAGE_MODEL_FILE = "lm-wiki/lm.bin"
 # the words of the language model, the most frequent word first
 WORDS_FILE = "lm-wiki/unigrams.txt"
 
-# the values that the author tuned for this model; a rarer word than KNOWN_WORDS counts as unknown
-LANGUAGE_WEIGHT = 0.4
-WORD_BONUS = 0.0
-UNKNOWN_WORD_SCORE = -10.0
+# These values fit only this model. The values of its author (0.4, 0, -10) drop short words of live speech: a recorded
+# meeting lost 14 words of 100, and with these values it loses 8. A rarer word than KNOWN_WORDS counts as unknown.
+LANGUAGE_WEIGHT = 0.3
+WORD_BONUS = 2.5
+UNKNOWN_WORD_SCORE = -4.0
 KNOWN_WORDS = 500_000
 BEAMS = 64
 NEVER = -1e4

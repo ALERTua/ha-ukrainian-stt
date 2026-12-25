@@ -7,7 +7,7 @@ Read this index from the top. A line with no link is the full rule.
 - The server runs on Linux in a container, and the tests also run on Windows. Give each `/proc` or `/sys` path a module constant that a test can point to a temporary file, for example `config.CGROUP_CPU_MAX`.
 - Do not change production code to make a test pass. Put the difference into the test code.
 - Fix a type error instead of a `# ty: ignore` comment. An ignore that stays must give its reason on the same line.
-- [Models and accuracy](models.md) — before you change a model, a model revision, the features, the voice detector, the cut of long speech or the beam search, read this file.
+- [Models and accuracy](models.md) — before you change or add a model, give the user a choice of models, or change a model revision, the features, the voice detector, the cut of long speech or the beam search, read this file.
 - [Worker process](worker.md) — before you change the worker process, the lock, the warm-up, the idle unload or a cancel path, read this file.
 - [Memory and speed](memory-and-speed.md) — before you measure or change the memory or the speed of the server, read this file.
 - [Containers](containers.md) — before you build or run an image, or change the Dockerfile, `.dockerignore`, the data folder or the container recipes of the justfile, read this file.

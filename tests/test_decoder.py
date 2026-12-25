@@ -79,28 +79,28 @@ def scorer(monkeypatch):
     return WordScorer(FakeKenlm(), ["так", "світло", "штабі", "міноборони"])
 
 
-def raw(score):
-    """Return the score of the language model without its weight and its base."""
-    return score / decoder.LANGUAGE_WEIGHT / decoder.LOG_BASE_CHANGE_FACTOR
+def raw(score, words=1):
+    """Return the score of the language model without its weight, its base and the bonus of ``words`` words."""
+    return (score - words * decoder.WORD_BONUS) / decoder.LANGUAGE_WEIGHT / decoder.LOG_BASE_CHANGE_FACTOR
 
 
 def test_score_ignores_case_and_punctuation(scorer):
     start = scorer.get_start_state()
     assert raw(scorer.score(start, "Так.")[0]) == pytest.approx(-1)
     assert raw(scorer.score(start, "«Світло»")[0]) == pytest.approx(-2)
-    assert raw(scorer.score(start, "…")[0]) == 0
+    assert raw(scorer.score(start, "…")[0], words=0) == 0
 
 
 def test_unknown_word_and_glued_words_get_a_penalty(scorer):
     start = scorer.get_start_state()
     assert raw(scorer.score(start, "абв")[0]) == pytest.approx(-2 + decoder.UNKNOWN_WORD_SCORE)
-    assert raw(scorer.score(start, "штабі,міноборони")[0]) == pytest.approx(-4 + decoder.UNKNOWN_WORD_SCORE)
+    assert raw(scorer.score(start, "штабі,міноборони")[0], words=2) == pytest.approx(-4 + decoder.UNKNOWN_WORD_SCORE)
 
 
 def test_end_of_the_speech_is_scored_once(scorer):
     start = scorer.get_start_state()
     assert raw(scorer.score(start, "Так", is_last_word=True)[0]) == pytest.approx(-1.5)
-    assert raw(scorer.score(start, "", is_last_word=True)[0]) == pytest.approx(-0.5)
+    assert raw(scorer.score(start, "", is_last_word=True)[0], words=0) == pytest.approx(-0.5)
 
 
 def test_beginning_of_a_word(scorer):
