@@ -1,0 +1,31 @@
+# Example override file: it replaces package versions of the image, for example
+# for a GPU that the CUDA build of the image does not support.
+#
+# How it works: the container passes this file to uv as an override file.
+# Each version here replaces the version of the image. The container installs
+# all packages into /data/venv once. Later starts install nothing.
+#
+# Usage:
+#   1. Copy this file into your data folder:
+#        cp user_requirements.txt.example ./data/user_requirements.txt
+#   2. Set the environment variables (the path is INSIDE the container):
+#        UV_OVERRIDE=/data/user_requirements.txt
+#        UV_EXTRA_INDEX_URL=<the index of the section, if it names one>
+#   3. Uncomment ONE of the sections below and restart the container.
+#
+# To remove a package of the image, give it a marker that is never true:
+#   some-package ; sys_platform == "never"
+#
+# The CUDA image runs the acoustic model in PyTorch, built with CUDA 13.
+# The voice detector runs on the CPU in both images.
+#
+# For GTX 10xx (Pascal, sm_61) and other GPUs older than Turing. CUDA 13 does
+# not support them, and the CUDA 12.6 build of PyTorch is the last one that does.
+# Not tested on a Pascal GPU:
+#   UV_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cu126
+# nvidia-cudnn-cu12 and nvidia-cudnn-cu13 write the same files, so remove the cu13 one.
+# torch==2.14.1+cu126
+# nvidia-cudnn-cu13 ; sys_platform == "never"
+#
+# For RTX 50xx (Blackwell, sm_120): the PyTorch of the image supports it, so no
+# override is necessary. Not tested on a Blackwell GPU.

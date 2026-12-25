@@ -1,0 +1,84 @@
+[project]
+name = "ha-ukrainian-stt"
+version = "1.0.0"
+description = "Ukrainian speech-to-text server for Home Assistant: Wyoming and OpenAI-compatible APIs"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "LICENSES/*"]
+requires-python = "==3.14.*"
+dependencies = [
+    "av",
+    # no wheel for Windows; the server runs on Linux, and only the tests run on Windows
+    "camel-kenlm ; sys_platform != 'win32'",
+    "fastapi",
+    "flashctc",
+    "gradio",
+    "huggingface-hub",
+    "numpy",
+    "onnxruntime",
+    "psutil",
+    "python-multipart",
+    "sentencepiece",
+    "uvicorn",
+    "wyoming",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "torch",
+    "transformers",
+]
+
+[project.scripts]
+ukrainian-stt = "ukrainian_stt.__main__:run"
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "pre-commit-uv",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-xdist",
+    "ruff",
+    "ty",
+]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+# the distribution is ha-ukrainian-stt, and the import package is ukrainian_stt
+[tool.uv.build-backend]
+module-name = "ukrainian_stt"
+
+[tool.uv]
+# flashctc also asks for camel-kenlm, so the marker of the dependency above must apply to it too
+override-dependencies = ["camel-kenlm ; sys_platform != 'win32'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# four test processes by default; "pytest -n 0" runs the tests in one process, for example to debug one test
+addopts = "-n 4"
+
+[tool.coverage.run]
+source = ["ukrainian_stt"]
+
+# "pytest --cov" checks the gate below, a run without "--cov" does not measure coverage
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[tool.ty.environment]
+# the server runs on Linux, and multiprocessing.Pipe has a different type on Windows
+python-platform = "linux"
+
+[tool.ty.src]
+# The tests use fakes and wrong values on purpose, so ty checks the package only.
+include = ["src"]
+
+[tool.ty.analysis]
+# kenlm has no wheel for Windows, and torch and transformers come only with the cuda extra
+allowed-unresolved-imports = ["kenlm", "torch", "torch.**", "transformers", "transformers.**"]

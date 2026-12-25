@@ -1,0 +1,13 @@
+line-length = 120
+extend-exclude = [".claude"]
+
+[lint]
+ignore = [
+    "RUF001", # Ukrainian text looks like Latin letters on purpose
+    "RUF002",
+    "RUF003",
+]
+
+[format]
+docstring-code-format = true
+quote-style = "preserve"
