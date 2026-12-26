@@ -14,6 +14,8 @@ The server gives two interfaces:
 
 If you run the older containers stt-ukrainian-api and stt_ukrainian_docker, read [Moving from the two STT containers](docs/migrating-from-the-two-containers.md).
 
+###### [Цей документ українською](https://github-com.translate.goog/ALERTua/ha-ukrainian-stt/blob/main/README.md?_x_tr_sl=en&_x_tr_tl=uk&_x_tr_hl=en&_x_tr_pto=wapp)
+
 ## Quick start
 
 1. Copy [docker-compose.yml](docker-compose.yml) and [.env.example](.env.example) into a new folder.
@@ -123,6 +125,12 @@ The computer with the N100 also ran other services during the measurement. On a 
 1. A voice detector finds the speech. The server does not recognize silence, music and noise. It cuts speech of 30 seconds or longer at the quietest place.
 2. The acoustic model gives scores for word pieces. The CPU image runs the int8 model in ONNX Runtime, and the CUDA image runs the full model in PyTorch.
 3. A beam search chooses the words with the help of a language model from Wikipedia.
+
+## Better models
+
+New speech models come out often. When the author of this repository finds a better speech-to-text model for Ukrainian, this server will move to it.
+
+If you know a model that can be better, [start a discussion](https://github.com/ALERTua/ha-ukrainian-stt/discussions/new?category=ideas).
 
 ## Development
 
