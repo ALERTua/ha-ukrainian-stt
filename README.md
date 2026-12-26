@@ -108,9 +108,18 @@ Some GPUs need another build of PyTorch, for example a GTX 10xx card. Copy [user
 
 ## Memory and speed
 
-The model process takes about 1.3 GB of RAM in the CPU image. In the CUDA image, it takes about 2 GB of RAM and about 2.3 GB of GPU memory.
+This table gives the memory of the whole server without the web page, on an Intel Core i9-13900HX and a GeForce RTX 4090 Laptop GPU:
 
-The table gives the time from the request to the text, as the median of five requests:
+| State of the server | RAM, CPU image | RAM, CUDA image | GPU memory, CUDA image |
+|---|---|---|---|
+| The models are loaded, no request | 1.4 GB | 2.2 GB | 1.5 GB |
+| Highest use with a recording of 25 s | 1.9 GB | 2.3 GB | 1.6 GB |
+| Highest use with a recording of 11.5 minutes | 2.3 GB | 2.5 GB | 2.2 GB |
+| After `UNLOAD_AFTER_SECONDS` without requests | 0.3 GB | 1.8 GB | 0.3 GB |
+
+A GPU without bfloat16, for example a GTX 10xx card, runs the model in float32 and needs more GPU memory.
+
+This table gives the time from the request to the text, as the median of five requests:
 
 | Length of the recording | Intel Core i9-13900HX, all cores | Intel N100, 3 of 4 cores |
 |---|---|---|
