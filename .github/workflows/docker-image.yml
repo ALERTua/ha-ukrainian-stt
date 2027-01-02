@@ -39,7 +39,7 @@ jobs:
   # paths-ignore of pull_request looks at the whole diff of the pull request, so a later push of only .md files
   # still runs everything; this job compares the push with the head before it
   changes:
-    uses: ALERTua/ci-workflows/.github/workflows/changes.yml@v4.3.0
+    uses: ALERTua/ci-workflows/.github/workflows/changes.yml@v4.4.0
     permissions:
       contents: read # checkout of the history for the diff
 
@@ -70,7 +70,7 @@ jobs:
           - target: cuda
             suffix: "-cuda"
     # builds on buildkit of alert-server when it answers through the tailnet, otherwise on GitHub
-    uses: ALERTua/ci-workflows/.github/workflows/docker-build.yml@v4.3.0
+    uses: ALERTua/ci-workflows/.github/workflows/docker-build.yml@v4.4.0
     permissions:
       contents: read # checkout
       packages: write # push of the images to ghcr.io
@@ -87,7 +87,7 @@ jobs:
     # merges a patch or minor update of Dependabot after the tests and the CPU and CUDA builds pass
     needs: build-and-publish
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.3.0
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.4.0
     permissions:
       contents: write # merge of the pull request
       pull-requests: write # merge of the pull request
@@ -96,7 +96,7 @@ jobs:
     # the push of the bot merge starts no workflow, so the images of main get built here
     needs: dependabot-merge
     if: needs.dependabot-merge.outputs.merged == 'true'
-    uses: ALERTua/ci-workflows/.github/workflows/dispatch-workflows.yml@v4.3.0
+    uses: ALERTua/ci-workflows/.github/workflows/dispatch-workflows.yml@v4.4.0
     permissions:
       actions: write # start of docker-image.yml
     with:
